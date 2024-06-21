@@ -1,11 +1,10 @@
-# Use the official NVIDIA CUDA base image - This total image is huge 40 gb when completly built - use at your own risk!
+# Use the official NVIDIA CUDA base image
 FROM nvidia/cuda:12.4.1-cudnn-devel-ubuntu22.04
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1
 ENV PATH="/root/.local/bin:$PATH"
 ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
-ENV COQUI_TOS_AGREED=1
 
 # Create a working directory
 WORKDIR /app
@@ -22,7 +21,6 @@ RUN apt-get update && apt-get install -y \
     libswscale-dev \
     libswresample-dev \
     wget \
-    curl \
     python3.10 \
     python3.10-venv \
     python3-pip \
