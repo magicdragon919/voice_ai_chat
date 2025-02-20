@@ -57,7 +57,7 @@ jobs:
             type=sha,prefix={{date 'YYYYMMDD'}}-
           labels: |
             org.opencontainers.image.title=Voice Chat AI
-            org.opencontainers.image.description=Speak with AI - Run locally using Ollama, OpenAI, Anthropic or xAI - Speech uses XTTS, OpenAI or ElevenLabs 
+            org.opencontainers.image.description=Speak with AI - Run locally using Ollama, OpenAI or xAI - Speech uses XTTS, OpenAI or ElevenLabs 
             org.opencontainers.image.vendor=${{ github.repository_owner }}
 
       - name: Build and push
@@ -72,7 +72,7 @@ jobs:
           sbom: true
           provenance: mode=max
           cache-from: type=gha
-          cache-to: type=gha,mode=max,scope=${{ github.sha }}  # Avoid cache conflicts
+          cache-to: type=gha,mode=max
 
       - name: Export SBOM
         run: |
@@ -86,7 +86,7 @@ jobs:
 
       # Optional: Upload SBOM
       - name: Upload SBOM
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         with:
           name: sbom
           path: sbom/bom.json
