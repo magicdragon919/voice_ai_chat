@@ -2,18 +2,13 @@ import os
 import pyaudio
 import wave
 import numpy as np
+import json
 import aiohttp
 import tempfile
 import torch
 from faster_whisper import WhisperModel
 from dotenv import load_dotenv
-
-# ANSI escape codes for colors
-PINK = '\033[95m'
-CYAN = '\033[96m'
-YELLOW = '\033[93m'
-NEON_GREEN = '\033[92m'
-RESET_COLOR = '\033[0m'
+import asyncio
 
 # Load environment variables
 load_dotenv()
@@ -204,9 +199,9 @@ async def record_audio_enhanced(send_status_callback=None, silence_threshold=300
     stream = p.open(format=FORMAT, channels=CHANNELS, rate=RATE, input=True, frames_per_buffer=CHUNK)
     
     # Wait for user to start speaking
-    print(YELLOW + "Waiting for speech..." + RESET_COLOR)
+    print("Waiting for speech...")
     if send_status_callback:
-        await send_status_callback({"action": "waiting_for_speech"})
+        await send_status_callback({"action": "waiting_for_speech", "message": "Listening... Please speak now."})
     
     # Flush initial buffer
     for _ in range(5):
@@ -244,9 +239,9 @@ async def record_audio_enhanced(send_status_callback=None, silence_threshold=300
         # Every 2 seconds, provide feedback
         if initial_silent_chunks % (2 * int(RATE / CHUNK)) == 0 and initial_silent_chunks > 0 and initial_silent_chunks % (4 * int(RATE / CHUNK)) == 0:
             if send_status_callback:
-                # Just send a reminder ping, no need for message text as UI now handles this
                 await send_status_callback({
-                    "action": "waiting_for_speech"
+                    "action": "waiting_for_speech", 
+                    "message": "Still listening... Please speak or check your microphone."
                 })
                 
     # Now begin actual recording
