@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', function() {
         position: fixed;
         bottom: 10px;
         right: 10px;
-        width: 800px;
-        max-height: 600px;
+        width: 400px;
+        max-height: 300px;
         background-color: rgba(0, 0, 0, 0.9);
         color: #00ff00;
         font-family: monospace;
@@ -31,12 +31,9 @@ document.addEventListener('DOMContentLoaded', function() {
     header.style.cssText = `
         display: flex;
         justify-content: space-between;
-        align-items: center;
         margin-bottom: 10px;
         padding-bottom: 5px;
         border-bottom: 1px solid #00ff00;
-        position: relative;
-        padding-right: 30px; /* Make room for X button */
     `;
     
     const title = document.createElement('h3');
@@ -51,11 +48,6 @@ document.addEventListener('DOMContentLoaded', function() {
         color: #ff5555;
         cursor: pointer;
         font-weight: bold;
-        position: absolute;
-        top: 0;
-        right: 0;
-        font-size: 16px;
-        padding: 0;
     `;
     closeBtn.onclick = function() {
         debugPanel.style.display = 'none';
@@ -73,14 +65,14 @@ document.addEventListener('DOMContentLoaded', function() {
         margin-bottom: 10px;
         font-style: italic;
     `;
-    introMsg.textContent = 'Debug information will appear here. Interact with the app to see messages.';
+    introMsg.textContent = 'Debug information will appear here. Click "Send Text" or speak to see data flow.';
     debugPanel.appendChild(introMsg);
     
     // Create the log area
     const logArea = document.createElement('div');
     logArea.id = 'debug-log';
     logArea.style.cssText = `
-        max-height: 500px;
+        max-height: 220px;
         overflow-y: auto;
         margin-bottom: 10px;
     `;
@@ -107,30 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('debug-log').innerHTML = '';
     };
     
-    // Add autoshow checkbox
-    const autoShowContainer = document.createElement('div');
-    autoShowContainer.style.cssText = `
-        display: flex;
-        align-items: center;
-    `;
-    
-    const autoShowCheckbox = document.createElement('input');
-    autoShowCheckbox.type = 'checkbox';
-    autoShowCheckbox.id = 'auto-show-debug';
-    autoShowCheckbox.checked = false;
-    autoShowCheckbox.style.marginRight = '5px';
-    
-    const autoShowLabel = document.createElement('label');
-    autoShowLabel.htmlFor = 'auto-show-debug';
-    autoShowLabel.textContent = 'Auto-show on messages';
-    autoShowLabel.style.fontSize = '11px';
-    autoShowLabel.style.color = '#aaffaa';
-    
-    autoShowContainer.appendChild(autoShowCheckbox);
-    autoShowContainer.appendChild(autoShowLabel);
-    
     footerControls.appendChild(clearBtn);
-    footerControls.appendChild(autoShowContainer);
     debugPanel.appendChild(footerControls);
     
     // Add to the document
@@ -139,7 +108,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Create toggle button
     const toggleButton = document.createElement('button');
     toggleButton.textContent = 'Debug Panel';
-    toggleButton.id = 'debug-panel-toggle';
     toggleButton.style.cssText = `
         position: fixed;
         bottom: 10px;
@@ -153,7 +121,6 @@ document.addEventListener('DOMContentLoaded', function() {
         font-size: 12px;
         cursor: pointer;
         z-index: 9998;
-        display: block;
     `;
     
     toggleButton.onclick = function() {
@@ -166,10 +133,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     document.body.appendChild(toggleButton);
     
-    // Store references to elements globally for easier access
-    window.debugPanel = debugPanel;
-    window.debugPanelToggle = toggleButton;
-    
     // Flag to prevent recursion
     let isLogging = false;
     
@@ -180,8 +143,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const log = document.getElementById('debug-log');
         if (!log) return;
         
-        // Never show the panel automatically - just log the message
-                
         const entry = document.createElement('div');
         
         const timestamp = new Date().toLocaleTimeString();
@@ -226,114 +187,31 @@ document.addEventListener('DOMContentLoaded', function() {
         
         log.appendChild(entry);
         log.scrollTop = log.scrollHeight; // Scroll to bottom
+        
+        // If debug panel is hidden, show a notification on the toggle button
+        if (document.getElementById('debug-panel').style.display === 'none') {
+            toggleButton.style.backgroundColor = color;
+            setTimeout(() => {
+                toggleButton.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+            }, 500);
+        }
     }
     
     // Create global debug logging function
     window.debugLog = function(message, type = 'info') {
         isLogging = true;
         try {
-            // Never force the debug panel to be visible
-            // Just log the message silently
             internalLog(message, type);
             
-            // Only flash the toggle button if debug panel is hidden
-            if (toggleButton && document.getElementById('debug-panel').style.display === 'none') {
-                let color = '#aaffaa';
-                switch(type.toLowerCase()) {
-                    case 'error': color = '#ff5555'; break;
-                    case 'warning': color = '#ffaa55'; break;
-                    case 'success': color = '#55ff55'; break;
-                    case 'event': color = '#55aaff'; break;
-                    case 'data': color = '#aa55ff'; break;
-                }
-                
-                toggleButton.style.backgroundColor = color;
-                setTimeout(() => {
-                    toggleButton.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-                }, 500);
+            // Show the debug panel automatically on error
+            if (type === 'error' && document.getElementById('debug-panel').style.display === 'none') {
+                document.getElementById('debug-panel').style.display = 'block';
+                toggleButton.style.display = 'none';
             }
         } finally {
             isLogging = false;
         }
     };
-    
-    // Log a startup message to verify the panel is working
-    setTimeout(() => {
-        // Direct approach to show messages
-        const logElement = document.getElementById('debug-log');
-        if (logElement) {
-            const testEntry = document.createElement('div');
-            testEntry.style.color = '#55ff55';
-            testEntry.style.marginBottom = '3px';
-            testEntry.innerHTML = `<span style="color:#777">[${new Date().toLocaleTimeString()}]</span> Debug panel initialized and ready`;
-            logElement.appendChild(testEntry);
-            logElement.scrollTop = logElement.scrollHeight;
-        } else {
-            console.error("Could not find debug-log element");
-        }
-        
-        // Log startup without showing panel
-        window.debugLog('Debug panel initialized and ready', 'success');
-        
-        // Test the panel is working
-        window.forceDebugMessage = function(message, type = 'info', show = false) {
-            try {
-                const logElement = document.getElementById('debug-log');
-                if (!logElement) return;
-                
-                // Only show the panel if explicitly requested with show=true
-                // This should be used very sparingly
-                if (show === true) {
-                    const panel = document.getElementById('debug-panel');
-                    if (panel) {
-                        panel.style.display = 'block';
-                        if (window.debugPanelToggle) {
-                            window.debugPanelToggle.style.display = 'none';
-                        }
-                    }
-                }
-                
-                // Create entry
-                const entry = document.createElement('div');
-                const timestamp = new Date().toLocaleTimeString();
-                
-                // Set color based on type
-                let color = '#aaffaa';
-                switch(type.toLowerCase()) {
-                    case 'error': color = '#ff5555'; break;
-                    case 'warning': color = '#ffaa55'; break;
-                    case 'success': color = '#55ff55'; break;
-                    case 'event': color = '#55aaff'; break;
-                    case 'data': color = '#aa55ff'; break;
-                }
-                
-                entry.style.color = color;
-                entry.style.marginBottom = '3px';
-                entry.innerHTML = `<span style="color:#777">[${timestamp}]</span> ${message}`;
-                
-                logElement.appendChild(entry);
-                logElement.scrollTop = logElement.scrollHeight;
-                
-                // If debug panel is hidden, flash the toggle button without showing panel
-                if (!show && toggleButton && document.getElementById('debug-panel').style.display === 'none') {
-                    toggleButton.style.backgroundColor = color;
-                    setTimeout(() => {
-                        toggleButton.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-                    }, 500);
-                }
-                
-                return true;
-            } catch (error) {
-                console.error("Force debug message error:", error);
-                return false;
-            }
-        };
-        
-        // Add initial messages without showing the panel
-        window.forceDebugMessage('Debug panel is now active', 'success', false);
-        window.forceDebugMessage('Test the microphone by clicking the Test Microphone button', 'info', false);
-        window.forceDebugMessage('Start a session to begin talking with the AI', 'info', false);
-    }, 500);
     
     // Intercept console.log and other console methods
     const originalConsoleLog = console.log;
@@ -357,12 +235,10 @@ document.addEventListener('DOMContentLoaded', function() {
         try {
             internalLog(Array.from(arguments).join(' '), 'error');
             
-            // Don't auto-show, just flash the button to indicate errors
-            if (toggleButton && document.getElementById('debug-panel').style.display === 'none') {
-                toggleButton.style.backgroundColor = '#ff5555';
-                setTimeout(() => {
-                    toggleButton.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-                }, 500);
+            // Auto-show panel on error
+            if (document.getElementById('debug-panel').style.display === 'none') {
+                document.getElementById('debug-panel').style.display = 'block';
+                toggleButton.style.display = 'none';
             }
         } finally {
             isLogging = false;
@@ -374,13 +250,6 @@ document.addEventListener('DOMContentLoaded', function() {
         isLogging = true;
         try {
             internalLog(Array.from(arguments).join(' '), 'warning');
-            // Never auto-show the panel, just flash button if needed
-            if (toggleButton && document.getElementById('debug-panel').style.display === 'none') {
-                toggleButton.style.backgroundColor = '#ffaa55';
-                setTimeout(() => {
-                    toggleButton.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-                }, 500);
-            }
         } finally {
             isLogging = false;
         }
@@ -391,7 +260,6 @@ document.addEventListener('DOMContentLoaded', function() {
         isLogging = true;
         try {
             internalLog(Array.from(arguments).join(' '), 'info');
-            // Never auto-show the panel
         } finally {
             isLogging = false;
         }
@@ -409,4 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
             isLogging = false;
         }
     };
+    
+    // Add an explicit debug message
+    internalLog('Debug panel initialized and ready', 'success');
 }); 
