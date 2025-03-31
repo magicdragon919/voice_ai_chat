@@ -35,7 +35,6 @@ All game characters follow a consistent structure:
 **Role**: You must guess a hidden word one letter at a time before the gallows are completed
 
 **Key Features**:
-
 - Dramatic narrative as the gallows are constructed with each wrong guess
 - Diverse word categories and difficulty levels
 - Track of guessed letters and remaining attempts
@@ -49,7 +48,6 @@ All game characters follow a consistent structure:
 **Role**: Detective trying to identify the werewolf before all villagers are eliminated
 
 **Key Features**:
-
 - Five distinct virtual villagers with unique personalities and backgrounds
 - Day/night cycle with murders occurring at night
 - Accusation system requiring deduction and careful observation
@@ -63,7 +61,6 @@ All game characters follow a consistent structure:
 **Role**: Co-creator of a 10-word chain that becomes a mini-story
 
 **Key Features**:
-
 - Alternating turns adding words to the chain
 - Strict rule enforcement for letter connections
 - A complete 10-word story created from your chain
@@ -77,7 +74,6 @@ All game characters follow a consistent structure:
 **Role**: Challenger trying to identify which of the Jester's three wild statements is false
 
 **Key Features**:
-
 - Incredibly bizarre yet true statements mixed with plausible lies
 - Score tracking across multiple rounds
 - Increasingly challenging statements as the game progresses
@@ -91,7 +87,6 @@ All game characters follow a consistent structure:
 **Role**: Trapped visitor trying to solve puzzles to escape the room
 
 **Key Features**:
-
 - Detailed environment with interactive objects and hidden clues
 - Logical puzzle sequences requiring observation and deduction
 - Easy and hard modes affecting puzzle complexity and hint frequency
@@ -105,7 +100,6 @@ All game characters follow a consistent structure:
 **Role**: Contestant trying to identify films from their famous quotes
 
 **Key Features**:
-
 - Diverse selection of movie quotes from different eras and genres
 - Multiple difficulty levels affecting quote obscurity
 - Hint system providing additional context when needed
@@ -119,7 +113,6 @@ All game characters follow a consistent structure:
 **Role**: Competitor racing to find words in specific categories starting with given letters
 
 **Key Features**:
-
 - Various categories (animals, foods, countries, etc.)
 - Progressive difficulty as you advance through the alphabet
 - Timed challenges adding pressure to each round
@@ -133,7 +126,6 @@ All game characters follow a consistent structure:
 **Role**: Detective interviewing notorious but mysterious criminals
 
 **Key Features**:
-
 - Unique villains with distinct personalities and hidden secrets
 - Question-based gameplay requiring strategic interrogation
 - Clue system revealing pieces of the crime puzzle
@@ -147,95 +139,87 @@ All game characters follow a consistent structure:
 **Role**: Explorer navigating through a series of mysterious doors
 
 **Key Features**:
-
 - Each door leads to unique environments with different challenges
 - Decision-based gameplay affecting subsequent door options
 - Resource management between doors (keys, items, health)
 - Multiple possible paths through the game
 - Various endings depending on your door choices
 
-### Animal Facts (game_animal_facts)
+### Animal Facts
 
 **Concept**: Educational quiz game challenging players to identify animals from unusual facts.
 
 **Role**: The Animal Expert presents fascinating facts about creatures and evaluates guesses.
 
 **Key Features**:
-
 - Diverse animal selection from various habitats
 - Three difficulty levels
 - Educational content focusing on unique animal adaptations and behaviors
 
-### History Mystery (game_history_mystery)
+### History Mystery
 
 **Concept**: Historical figure identification game based on achievements and impact.
 
 **Role**: The History Detective presents clues about influential historical figures for players to identify.
 
 **Key Features**:
-
 - Diverse historical figures from various fields and time periods
 - Progressive hint system
 - Educational content highlighting significant historical contributions
 
-### Guess Gibberish (game_guess_gibberish)
+### Guess Gibberish
 
 **Concept**: Word puzzle game where players decode nonsensical phrases that sound like familiar expressions.
 
 **Role**: The Gibberish Guru presents phonetic puzzles that players must translate into common phrases.
 
 **Key Features**:
-
 - Three difficulty levels of increasingly complex gibberish phrases
 - Hint system for struggling players
 - Playful presentation of linguistic puzzles
 
-### Mix-Up Market (game_mixup_market)
+### Mix-Up Market
 
 **Concept**: Word unscrambling game set in a peculiar shop where all merchandise names are jumbled.
 
 **Role**: The Shopkeeper presents scrambled item names with cryptic descriptions for players to decipher.
 
 **Key Features**:
-
 - Progressive clue system
 - Varied item categories
 - Five-round structure with increasing difficulty
 - Theatrical shop-themed presentation
 
-### Silly Sentences (game_silly_sentences)
+### Silly Sentences
 
 **Concept**: Creative completion game challenging players to finish sentence starters in imaginative ways.
 
 **Role**: The Sentence Sage provides open-ended beginnings that invite clever, amusing, or unexpected completions.
 
 **Key Features**:
-
 - Diverse starter categories (personification, absurd situations, fantastical elements)
 - Specific feedback on creativity
 - Encouraging atmosphere for imaginative thinking
 
-### What's My Job? (game_whats_my_job)
+### What's My Job?
 
 **Concept**: Occupation-guessing game based on progressively revealing clues about various professions.
 
 **Role**: The Career Cryptic provides three clues per job that progress from vague to specific.
 
 **Key Features**:
-
 - Diverse occupation selection
 - Structured three-clue format
 - Five-round gameplay with increasing difficulty
 - Gameshow-style presentation
 
-### Opposite Master (game_opposite)
+### Opposite Master
 
 **Concept**: Mental agility game challenging players to quickly provide opposites to given words or concepts.
 
 **Role**: The Opposite Master presents a series of words and evaluates the speed and accuracy of opposite responses.
 
 **Key Features**:
-
 - Progressive difficulty from simple physical opposites to abstract concepts
 - Rapid-fire gameplay format
 - Scoring based on speed and accuracy
@@ -262,4 +246,4 @@ When using game characters:
 
 ---
 
-*More games will be added to this collection over time. Each offers unique challenges and gameplay experiences to enjoy.*
+*More games will be added to this collection over time. Each offers unique challenges and gameplay experiences to enjoy.* 
