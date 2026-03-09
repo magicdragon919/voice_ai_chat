@@ -2,7 +2,7 @@ version: "3.8"
 
 services:
   voice-chat-ai:
-    image: bigsk1/voice-chat-ai:latest
+    image: magicdragon919/voice-chat-ai:latest
     container_name: voice-chat-ai
     environment:
       - PULSE_SERVER=/mnt/wslg/PulseServer  # Default: WSL2 PulseAudio server (Windows CMD or WSL2 Ubuntu)

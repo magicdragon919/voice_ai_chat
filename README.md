@@ -1,6 +1,6 @@
-[![Python application](https://github.com/bigsk1/voice-chat-ai/actions/workflows/python-app.yml/badge.svg)](https://github.com/bigsk1/voice-chat-ai/actions/workflows/python-app.yml)
+[![Python application](https://github.com/magicdragon919/voice-chat-ai/actions/workflows/python-app.yml/badge.svg)](https://github.com/magicdragon919/voice-chat-ai/actions/workflows/python-app.yml)
 ![Docker support](https://img.shields.io/badge/docker-supported-blue)
-[![License](https://img.shields.io/github/license/bigsk1/voice-chat-ai)](https://github.com/bigsk1/voice-chat-ai/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/magicdragon919/voice-chat-ai)](https://github.com/magicdragon919/voice-chat-ai/blob/main/LICENSE)
 
 # Voice Chat AI 🎙️
 
@@ -62,7 +62,7 @@ https://github.com/user-attachments/assets/ea8d401c-83b4-4a45-af2a-0b3a50e1a0be
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/bigsk1/voice-chat-ai.git
+   git clone https://github.com/magicdragon919/voice-chat-ai.git
    cd voice-chat-ai
    ```
 
@@ -167,7 +167,7 @@ uncomment the lines needed in the docker-compose.yml depending on your host syst
 ```yaml
 services:
   voice-chat-ai:
-    image: bigsk1/voice-chat-ai:latest
+    image: magicdragon919/voice-chat-ai:latest
     container_name: voice-chat-ai
     environment:
       - PULSE_SERVER=/mnt/wslg/PulseServer  # Default: WSL2 PulseAudio server (Windows CMD or WSL2 Ubuntu)
@@ -198,7 +198,7 @@ Cuda and cudnn not supported. No gpu is used and slower when using local xtts an
 > Remove the elevenlabs_voices.json volume mount if not using ElevenLabs.
 
 ```bash
-docker pull bigsk1/voice-chat-ai:latest
+docker pull magicdragon919/voice-chat-ai:latest
 ```
 
 or
@@ -217,11 +217,11 @@ docker run -d
    --env-file .env
    --name voice-chat-ai
    -p 8000:8000
-   bigsk1/voice-chat-ai:latest
+   magicdragon919/voice-chat-ai:latest
 ```
 
 ```bash
-docker run -d -e "PULSE_SERVER=/mnt/wslg/PulseServer" -v \\wsl$\Ubuntu\mnt\wslg:/mnt/wslg/ -v %cd%\elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai -p 8000:8000 bigsk1/voice-chat-ai:latest
+docker run -d -e "PULSE_SERVER=/mnt/wslg/PulseServer" -v \\wsl$\Ubuntu\mnt\wslg:/mnt/wslg/ -v %cd%\elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai -p 8000:8000 magicdragon919/voice-chat-ai:latest
 ```
 
 In WSL2 Ubuntu
@@ -234,11 +234,11 @@ docker run -d \
     --env-file .env \
     --name voice-chat-ai \
     -p 8000:8000 \
-    bigsk1/voice-chat-ai:latest
+    magicdragon919/voice-chat-ai:latest
 ```
 
 ```bash
-docker run -d -e "PULSE_SERVER=/mnt/wslg/PulseServer" -v /mnt/wslg/:/mnt/wslg/ -v ./elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai -p 8000:8000 bigsk1/voice-chat-ai:latest
+docker run -d -e "PULSE_SERVER=/mnt/wslg/PulseServer" -v /mnt/wslg/:/mnt/wslg/ -v ./elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai -p 8000:8000 magicdragon919/voice-chat-ai:latest
 ```
 
 ### Nvidia Cuda docker image
@@ -260,7 +260,7 @@ make sure .env is in same folder you are running this from
 > Remove the elevenlabs_voices.json volume mount if not using ElevenLabs.
 
 ```bash
-docker run -d --gpus all -e "PULSE_SERVER=/mnt/wslg/PulseServer" -v \\wsl$\Ubuntu\mnt\wslg:/mnt/wslg/ -v %cd%\elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai-cuda -p 8000:8000 bigsk1/voice-chat-ai:cuda
+docker run -d --gpus all -e "PULSE_SERVER=/mnt/wslg/PulseServer" -v \\wsl$\Ubuntu\mnt\wslg:/mnt/wslg/ -v %cd%\elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai-cuda -p 8000:8000 magicdragon919/voice-chat-ai:cuda
 ```
 
 Use `docker logs -f voice-chat-ai-cuda` to see the logs
@@ -281,11 +281,11 @@ docker run -d --gpus all \
     --env-file .env \
     --name voice-chat-ai-cuda \
     -p 8000:8000 \
-    bigsk1/voice-chat-ai:cuda
+    magicdragon919/voice-chat-ai:cuda
 ```
 
 ```bash
-docker run -d --gpus all -e "PULSE_SERVER=/mnt/wslg/PulseServer" -v /mnt/wslg/:/mnt/wslg/ -v ./elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai-cuda -p 8000:8000 bigsk1/voice-chat-ai:cuda
+docker run -d --gpus all -e "PULSE_SERVER=/mnt/wslg/PulseServer" -v /mnt/wslg/:/mnt/wslg/ -v ./elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai-cuda -p 8000:8000 magicdragon919/voice-chat-ai:cuda
 ```
 
 ## 🐧 Run on Ubuntu/Debian
@@ -299,11 +299,11 @@ docker run -d --gpus all \
     --env-file .env \
     --name voice-chat-ai-cuda \
     -p 8000:8000 \
-    bigsk1/voice-chat-ai:cuda
+    magicdragon919/voice-chat-ai:cuda
 ```
 
 ```bash
-docker run -d --gpus all -e PULSE_SERVER=unix:/tmp/pulse/native -v ~/.config/pulse/cookie:/root/.config/pulse/cookie:ro -v /run/user/$(id -u)/pulse:/tmp/pulse:ro -v ./elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai-cuda -p 8000:8000 bigsk1/voice-chat-ai:cuda
+docker run -d --gpus all -e PULSE_SERVER=unix:/tmp/pulse/native -v ~/.config/pulse/cookie:/root/.config/pulse/cookie:ro -v /run/user/$(id -u)/pulse:/tmp/pulse:ro -v ./elevenlabs_voices.json:/app/elevenlabs_voices.json --env-file .env --name voice-chat-ai-cuda -p 8000:8000 magicdragon919/voice-chat-ai:cuda
 ```
 
 🔗 Access the Application
@@ -835,10 +835,10 @@ This project is licensed under the MIT License.
 
 ## Star History
 
-<a href="https://star-history.com/#bigsk1/voice-chat-ai&Date">
+<a href="https://star-history.com/#magicdragon919/voice-chat-ai&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=bigsk1/voice-chat-ai&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=bigsk1/voice-chat-ai&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=bigsk1/voice-chat-ai&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=magicdragon919/voice-chat-ai&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=magicdragon919/voice-chat-ai&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=magicdragon919/voice-chat-ai&type=Date" />
  </picture>
 </a>
